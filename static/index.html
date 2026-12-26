@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusMate · 校园智能助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">CM</div>
+        <div class="brand-text">
+          <h1>CampusMate</h1>
+          <p>校园智能助手 · 第十二组</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>系统状态</h2>
+        <div class="status-grid">
+          <div class="status-item">
+            <span>大模型</span>
+            <strong id="statModel" title="">-</strong>
+          </div>
+          <div class="status-item">
+            <span>知识库文档</span>
+            <strong id="statDocs">-</strong>
+          </div>
+          <div class="status-item">
+            <span>切片总数</span>
+            <strong id="statChunks">-</strong>
+          </div>
+          <div class="status-item">
+            <span>向量库</span>
+            <strong id="statIndex">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel grow">
+        <div class="panel-head">
+          <h2>知识库管理</h2>
+          <button id="btnRebuild" class="ghost small" type="button">重建索引</button>
+        </div>
+        <div id="docList" class="doc-list">
+          <div class="empty-mini">加载中…</div>
+        </div>
+        <label class="upload-box" for="fileInput">
+          <input id="fileInput" type="file" accept=".txt,.md,.markdown,.pdf,.docx" hidden>
+          <span class="upload-icon">＋</span>
+          <span>
+            上传文档（txt / md / pdf / docx）
+            <em>上传后立即入库，可直接提问</em>
+          </span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Agent 工具</h2>
+        <ul id="toolList" class="tool-tags"></ul>
+        <label class="switch-row">
+          <span>
+            联网搜索
+            <em>需方舟账号已开通联网插件</em>
+          </span>
+          <input type="checkbox" id="webSearchToggle" class="switch">
+        </label>
+      </section>
+
+      <div class="sidebar-foot">
+        LLM：火山方舟 · RAG：bge-small-zh + FAISS<br>
+        Agent：Function Calling 工具编排
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2>校园知识问答 · 智能体</h2>
+          <p id="sessionLabel">新会话</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill" id="connPill">连接中…</span>
+          <button id="btnNewSession" class="ghost" type="button">新会话</button>
+        </div>
+      </header>
+
+      <div class="chat" id="chat">
+        <div class="empty-state" id="emptyState">
+          <span class="empty-badge">LLM + RAG + AGENT</span>
+          <h3>你好，我是 CampusMate</h3>
+          <p>基于校园知识库回答问题，并可以调用工具完成计算、查天气、记笔记、联网搜索等任务。<br>每个回答下方都会展示实际检索到的参考片段与工具调用过程。</p>
+          <div class="quick-grid" id="quickGrid"></div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </div>
+
+      <form class="composer" id="chatForm">
+        <textarea id="messageInput" rows="1" placeholder="输入你的问题，例如：图书馆周六开放到几点？（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button type="submit" id="sendBtn">发送</button>
+      </form>
+      <p class="disclaimer">回答基于知识库检索与模型生成，仅供参考；知识库无依据时会明确提示「未找到依据」。</p>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
